@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2e8d6" />
+  <meta name="description" content="KISEKI is a local-first trace atelier. Turn any image into a live, hand-plotted line drawing, tune the stroke system and export vector paths." />
+  <title>KISEKI — Trace Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&family=Chakra+Petch:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23e0b35a'/%3E%3Cstop offset='1' stop-color='%23cf4e2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Cpath d='M2 21h28' stroke='%23211a13'/%3E%3Cpath d='M7 26 12 13l4 7 4-9' fill='none' stroke='%23211a13' stroke-width='1.5'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4L19.2 12 8 4.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.4" y="4.6" width="4" height="14.8" rx="1" fill="currentColor" stroke="none"/><rect x="13.6" y="4.6" width="4" height="14.8" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.8"/><path d="M3 3.6v5.2h5.2"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M3.5 11V10a4 4 0 0 1 4-4h13"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 13v1a4 4 0 0 1-4 4h-13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v1.8a2.2 2.2 0 0 0 2.2 2.2h11.6a2.2 2.2 0 0 0 2.2-2.2v-1.8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="1"/><circle cx="8.6" cy="9.4" r="1.5"/><path d="m4.2 17.2 4.6-4.6 3.1 3.1 2.6-2.6 4.2 4.2"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3.2-3.6 3.2h-1.6c-1.3 0-2.2 1-2.2 2.2 0 .5.2 1 .4 1.4.2.4.3.8.3 1.1 0 .7-.6 1.1-2.3 1.1Z"/><circle cx="7.6" cy="11.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.4" cy="7.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.2" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.4" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.7 2.5c-.8.4-1.1 1-1.1 1.8v.4"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.6 4.8 4.8L19.5 6.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 6.5-5 5.5 5 5.5M15.5 6.5l5 5.5-5 5.5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 2.8 4.6 9.2-4.6 9.2-4.6-9.2L12 2.8Z"/><path d="M12 2.8v6.3"/><circle cx="12" cy="11.4" r="1.4"/></symbol>
+    <symbol id="i-contour" viewBox="0 0 24 24"><path d="M3 7.5c2.4-2.2 4.8 2.2 7.2 0S15 5.3 17.4 7.5 20 9.2 21 8.4"/><path d="M3 12.5c2.4-2.2 4.8 2.2 7.2 0s4.8-2.2 7.2 0 2.6 1.7 3.6.9"/><path d="M3 17.5c2.4-2.2 4.8 2.2 7.2 0s4.8-2.2 7.2 0 2.6 1.7 3.6.9"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.8" y="6" width="18.4" height="12" rx="1.2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M6.5 13.2h.01M10 13.2h.01M13.5 13.2h.01M17 13.2h.01M8.5 16h7"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand-lockup" href="#" aria-label="KISEKI trace atelier">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38">
+          <defs>
+            <linearGradient id="sunGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6bb62"/>
+              <stop offset="0.55" stop-color="#d6863f"/>
+              <stop offset="1" stop-color="#c94828"/>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="19" fill="url(#sunGrad)"/>
+          <path d="M3 26.5h34" stroke="#211a13" stroke-width="1.2" opacity="0.72"/>
+          <circle cx="27.5" cy="12.5" r="3" fill="#f8efdd"/>
+          <circle cx="20" cy="20" r="10.5" fill="none" stroke="#211a13" stroke-width="0.9" opacity="0.45"/>
+          <path d="M7.5 33.5 13 15l5.2 10 4.6-12.5" fill="none" stroke="#211a13" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-word">
+        <span>KISEKI</span>
+        <span>TRACE ATELIER</span>
+      </span>
+    </a>
+
+    <p class="header-kicker" aria-hidden="true">
+      <span>軌跡</span>
+      <span>IMAGE → LINE, LIVE</span>
+    </p>
+
+    <nav class="site-nav" aria-label="Workspace sections">
+      <a href="#panel-source">01 Source</a>
+      <a href="#panel-trace">02 Trace</a>
+      <a href="#panel-style">03 Style</a>
+      <a href="#panel-export">04 Export</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="local-flag"><span class="local-dot"></span><span id="saveState">LOCAL</span></span>
+      <button class="icon-btn help-btn" id="btnHelp" type="button" aria-label="Atelier notes and shortcuts" title="Atelier notes (?)">
+        <span aria-hidden="true">?</span>
+      </button>
+      <button class="export-pill" id="btnExportTop" type="button">
+        <span>EXPORT</span>
+        <span class="export-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ══════════ LEFT RAIL ══════════ -->
+    <aside class="rail rail-left" aria-label="Source and tracing controls">
+      <section class="panel-section" id="panel-source">
+        <header class="section-head">
+          <span class="section-num">01</span>
+          <h2>Source</h2>
+          <span class="section-meta" id="imgName">—</span>
+        </header>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" hidden />
+          <span class="dropzone-jp" aria-hidden="true">画像</span>
+          <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+          <span class="dropzone-title">Drop an image</span>
+          <span class="dropzone-sub">BROWSE · PNG / JPG / WEBP · 30 MB</span>
+        </label>
+
+        <div class="subhead">
+          <span>Sample plates</span>
+          <span class="mono tiny" id="sampleHint">ARCHIVE / 04</span>
+        </div>
+        <div class="sample-grid" id="sampleGrid" role="group" aria-label="Sample plates"></div>
+
+        <div class="source-meta">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="sourceMeta">Loading a plate…</span>
+        </div>
+        <p class="panel-note">Every plate is traced on this device. Nothing is uploaded.</p>
+      </section>
+
+      <section class="panel-section" id="panel-trace">
+        <header class="section-head">
+          <span class="section-num">02</span>
+          <h2>Trace</h2>
+          <span class="section-meta" id="traceMeta">Edges</span>
+        </header>
+
+        <div class="mode-seg" role="group" aria-label="Tracing method">
+          <button type="button" class="mode-btn is-active" data-mode="edges" aria-pressed="true">
+            <span class="mode-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+            <span>Edges</span>
+            <span class="mode-index">A</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="contours" aria-pressed="false">
+            <span class="mode-glyph"><svg class="icon" aria-hidden="true"><use href="#i-contour"/></svg></span>
+            <span>Contours</span>
+            <span class="mode-index">B</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="stipple" aria-pressed="false">
+            <span class="mode-glyph"><svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg></span>
+            <span>Stipple</span>
+            <span class="mode-index">C</span>
+          </button>
+        </div>
+        <p class="mode-help" id="modeHelp">Follows contrast boundaries — best for line art, logos and photos.</p>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="rangeDetail">Detail</label>
+            <output class="value-chip" id="outDetail">55</output>
+          </div>
+          <input class="range" id="rangeDetail" type="range" min="0" max="100" value="55" step="1" />
+          <p class="control-help" id="detailHelp">Higher sensitivity finds finer edges and more strokes.</p>
+        </div>
+
+        <div class="control" id="rowSmooth">
+          <div class="control-head">
+            <label for="rangeSmooth">Smoothing</label>
+            <output class="value-chip" id="outSmooth">55</output>
+          </div>
+          <input class="range" id="rangeSmooth" type="range" min="0" max="100" value="55" step="1" />
+        </div>
+
+        <div class="control" id="rowMin">
+          <div class="control-head">
+            <label for="rangeMin">Min. stroke</label>
+            <output class="value-chip" id="outMin">4 px</output>
+          </div>
+          <input class="range" id="rangeMin" type="range" min="1" max="40" value="4" step="1" />
+        </div>
+
+        <div class="toggle-stack">
+          <label class="toggle-row" for="toggleInvert" id="rowInvert">
+            <span class="toggle-copy">
+              <span class="toggle-title">Invert tone</span>
+              <span class="toggle-sub">Trace light subjects on dark</span>
+            </span>
+            <input class="switch" type="checkbox" id="toggleInvert" />
+          </label>
+          <label class="toggle-row" for="toggleReference">
+            <span class="toggle-copy">
+              <span class="toggle-title">Ghost reference</span>
+              <span class="toggle-sub">Show the source under the strokes</span>
+            </span>
+            <input class="switch" type="checkbox" id="toggleReference" />
+          </label>
+        </div>
+      </section>
+
+      <footer class="rail-note">
+        <span class="rail-note-jp" aria-hidden="true">線は、記憶する。</span>
+        <div>
+          <span class="mono tiny">ATELIER NOTE / 001</span>
+          <p>Each line is a decision. Adjust detail, then let the pen finish the thought.</p>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- ══════════ STAGE ══════════ -->
+    <section class="stage" id="stage" aria-label="Live trace preview">
+      <div class="stage-shell" id="stageShell">
+        <div class="stage-poem" aria-hidden="true">
+          <span>線は、記憶する。</span>
+          <i></i>
+          <b>軌</b>
+        </div>
+
+        <canvas id="stageCanvas" role="img" aria-label="Live tracing preview"></canvas>
+
+        <div class="stage-top">
+          <div class="stage-meta">
+            <span class="stage-plate">PLATE <span id="plateNo">01</span></span>
+            <span class="chip chip-name" id="stageName">—</span>
+            <span class="chip" id="stageDims">—</span>
+            <span class="chip chip-quiet" id="stageMode">Edges</span>
+          </div>
+          <div class="stage-state">
+            <span class="chip chip-count" id="strokeCount">0 / 0</span>
+            <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveLabel">Ready</span></span>
+          </div>
+        </div>
+
+        <div class="stage-hint" id="stageHint">
+          <span class="stage-hint-dot"></span>
+          <span>Press <kbd>Space</kbd> to pause</span>
+        </div>
+
+        <div class="processing" id="processing" hidden aria-live="polite">
+          <div class="processing-inner">
+            <span class="trace-loader" aria-hidden="true"><i></i><i></i></span>
+            <span class="processing-copy">
+              <strong>Tracing plate</strong>
+              <span id="processingDetail">Reading luminance…</span>
+            </span>
+          </div>
+          <div class="processing-bar" aria-hidden="true"><i></i></div>
+        </div>
+
+        <div class="drop-overlay" id="dropOverlay" hidden>
+          <div class="drop-overlay-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+            <strong>Drop to trace</strong>
+            <span>Your image never leaves this device</span>
+          </div>
+        </div>
+
+        <div class="playbar" id="playbar">
+          <div class="transport">
+            <button class="play-btn" id="btnPlay" type="button" aria-label="Play trace" title="Play / pause (Space)">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+            <button class="icon-btn ghost" id="btnRestart" type="button" aria-label="Restart trace" title="Restart (R)">
+              <svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>
+            </button>
+            <button class="icon-btn ghost is-on" id="btnLoop" type="button" aria-label="Loop playback" aria-pressed="true" title="Loop (L)">
+              <svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>
+            </button>
+          </div>
+
+          <div class="scrub-wrap">
+            <input class="range scrub" id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Trace timeline" />
+          </div>
+
+          <div class="timecode mono" id="timecode">0.0s <span>/</span> 0.0s</div>
+
+          <div class="speed-group" role="group" aria-label="Playback speed">
+            <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
+            <button type="button" class="speed-btn is-active" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="2">2×</button>
+            <button type="button" class="speed-btn" data-speed="4">4×</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ RIGHT RAIL ══════════ -->
+    <aside class="rail rail-right" aria-label="Style and export">
+      <section class="panel-section" id="panel-style">
+        <header class="section-head">
+          <span class="section-num">03</span>
+          <h2>Style</h2>
+          <span class="section-meta" id="styleMeta">Rice</span>
+        </header>
+
+        <div class="subhead"><span>Surface</span><span class="mono tiny">和紙 / 02</span></div>
+        <div class="surface-row" id="surfaceRow" role="group" aria-label="Background surface">
+          <button type="button" class="surface" data-bg="studio" aria-pressed="false">
+            <span class="surface-swatch" style="--sw:#141b1a;--sw-ink:#f1e4c8"></span>
+            <span class="surface-name">SUMI</span>
+          </button>
+          <button type="button" class="surface is-active" data-bg="paper" aria-pressed="true">
+            <span class="surface-swatch" style="--sw:#f2e8d6;--sw-ink:#211a13"></span>
+            <span class="surface-name">RICE</span>
+          </button>
+          <button type="button" class="surface" data-bg="blueprint" aria-pressed="false">
+            <span class="surface-swatch" style="--sw:#0f1a2b;--sw-ink:#efe3ca"></span>
+            <span class="surface-name">INDIGO</span>
+          </button>
+        </div>
+
+        <div class="subhead"><span>Ink</span><span class="mono tiny" id="inkHex">#211A13</span></div>
+        <div class="ink-row" id="inkRow" role="group" aria-label="Stroke colour">
+          <button type="button" class="ink is-active" data-color="#211A13" style="--ink:#211A13" aria-label="Sumi ink" aria-pressed="true"></button>
+          <button type="button" class="ink" data-color="#F1E4C8" style="--ink:#F1E4C8" aria-label="Rice ink" aria-pressed="false"></button>
+          <button type="button" class="ink" data-color="#C14428" style="--ink:#C14428" aria-label="Vermilion" aria-pressed="false"></button>
+          <button type="button" class="ink" data-color="#C9973F" style="--ink:#C9973F" aria-label="Gold" aria-pressed="false"></button>
+          <button type="button" class="ink" data-color="#2F4A44" style="--ink:#2F4A44" aria-label="Pine" aria-pressed="false"></button>
+          <button type="button" class="ink" data-color="#2B3A63" style="--ink:#2B3A63" aria-label="Indigo" aria-pressed="false"></button>
+          <label class="ink-custom" title="Custom ink colour" aria-label="Custom ink colour">
+            <input type="color" id="inkCustom" value="#211A13" />
+            <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>
+          </label>
+        </div>
+
+        <div class="control" id="rowWidth">
+          <div class="control-head">
+            <label for="rangeWidth">Stroke weight</label>
+            <output class="value-chip" id="outWidth">1.6 px</output>
+          </div>
+          <input class="range" id="rangeWidth" type="range" min="0.4" max="3.2" value="1.6" step="0.1" />
+        </div>
+
+        <div class="toggle-stack">
+          <label class="toggle-row" for="toggleGlow">
+            <span class="toggle-copy">
+              <span class="toggle-title">Pen glow</span>
+              <span class="toggle-sub">A warm head on the live stroke</span>
+            </span>
+            <input class="switch" type="checkbox" id="toggleGlow" checked />
+          </label>
+          <label class="toggle-row" for="toggleTravel">
+            <span class="toggle-copy">
+              <span class="toggle-title">Pen travel</span>
+              <span class="toggle-sub">Dashed hops between strokes</span>
+            </span>
+            <input class="switch" type="checkbox" id="toggleTravel" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel-section panel-export" id="panel-export">
+        <header class="section-head">
+          <span class="section-num">04</span>
+          <h2>Export</h2>
+          <span class="section-meta">LOCAL</span>
+        </header>
+
+        <button class="btn btn-primary btn-block" id="btnExportSvg" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Download SVG</span>
+          <span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+        </button>
+        <div class="export-grid">
+          <button class="btn btn-quiet" id="btnExportPng" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+            <span>PNG 2×</span>
+          </button>
+          <button class="btn btn-quiet" id="btnExportJson" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+            <span>Stroke data</span>
+          </button>
+        </div>
+        <p class="panel-note">Vector paths, trim size and plot order — ready for pen plotters, animation or print. Generated on-device.</p>
+
+        <div class="shortcut-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+          <span><kbd>Space</kbd> PLAY · <kbd>R</kbd> REPLAY · <kbd>E</kbd> EXPORT</span>
+        </div>
+        <span class="export-seal" aria-hidden="true">軌</span>
+      </section>
+
+      <footer class="rail-footer">
+        <div class="footer-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor"/>
+            <path d="M1.5 21h29" stroke="currentColor" stroke-width="1"/>
+            <path d="m6 27 6-15 4 8 4-10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p><strong>KISEKI</strong> is a local-first trace atelier. No uploads, no accounts, no cloud.</p>
+        <span class="mono tiny">KISEKI / 軌跡 · V1.0 · DRAFTED FROM SCRATCH</span>
+        <span class="mono tiny footer-links">
+          <a href="https://kiseki.surge.sh" target="_blank" rel="noopener">LIVE ↗</a>
+          <a href="https://github.com/Avdh512/kiseki" target="_blank" rel="noopener">SOURCE ↗</a>
+        </span>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- ══════════ EXPORT DIALOG ══════════ -->
+  <dialog class="dialog" id="exportDialog" aria-labelledby="exportTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="dialog-eyebrow mono">OUTPUT / 出力</span>
+        <h3 id="exportTitle">Export the plate</h3>
+      </div>
+      <button class="icon-btn ghost dialog-close" type="button" data-close aria-label="Close export dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="dialog-lede" id="exportSummary">Choose a format. The current surface, ink and stroke order are preserved.</p>
+
+    <div class="export-list">
+      <button class="export-option" type="button" data-export="svg">
+        <span class="export-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+        <span class="export-copy">
+          <strong>SVG vector</strong>
+          <span>Resolution-independent paths with surface and ink</span>
+        </span>
+        <svg class="icon export-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="export-option" type="button" data-export="png">
+        <span class="export-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></span>
+        <span class="export-copy">
+          <strong>PNG image</strong>
+          <span>2× raster of the finished drawing</span>
+        </span>
+        <svg class="icon export-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="export-option" type="button" data-export="json">
+        <span class="export-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+        <span class="export-copy">
+          <strong>Stroke data</strong>
+          <span>JSON paths, timing and plot order</span>
+        </span>
+        <svg class="icon export-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+
+    <div class="export-meta mono">
+      <span id="exportDims">—</span>
+      <span id="exportStrokes">—</span>
+      <span id="exportPts">—</span>
+    </div>
+  </dialog>
+
+  <!-- ══════════ HELP DIALOG ══════════ -->
+  <dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="dialog-eyebrow mono">FIELD NOTES / 手引き</span>
+        <h3 id="helpTitle">Draw with KISEKI</h3>
+      </div>
+      <button class="icon-btn ghost dialog-close" type="button" data-close aria-label="Close help dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="help-body">
+      <p class="dialog-lede">KISEKI reads an image, extracts drawable line work, orders every stroke for minimal pen travel, then plots it live. Everything runs on this device.</p>
+
+      <div class="help-block">
+        <h4>Three ways to read an image</h4>
+        <ul class="help-list">
+          <li><span class="dot dot-sun"></span><div><strong>Edges</strong><span>Canny boundaries thinned into single-line paths. Line art, logos, portraits.</span></div></li>
+          <li><span class="dot dot-gold"></span><div><strong>Contours</strong><span>Iso-lines across tonal bands. Maps, product shots, soft gradients.</span></div></li>
+          <li><span class="dot dot-pine"></span><div><strong>Stipple</strong><span>Gradient-following dashes that build tone. Photos and complex shading.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="help-block">
+        <h4>Shortcuts</h4>
+        <div class="shortcut-grid">
+          <span><kbd>Space</kbd> Play / pause</span>
+          <span><kbd>R</kbd> Replay</span>
+          <span><kbd>L</kbd> Loop</span>
+          <span><kbd>E</kbd> Export</span>
+          <span><kbd>1–4</kbd> Speed</span>
+          <span><kbd>?</kbd> This guide</span>
+        </div>
+      </div>
+
+      <div class="help-block">
+        <h4>Good to know</h4>
+        <p class="help-p">Complex plates are capped at 24,000 strokes and 400,000 points so playback stays fluid. Raise <em>Min. stroke</em> or lower <em>Detail</em> to simplify dense photos.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
